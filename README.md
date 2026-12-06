@@ -100,3 +100,7 @@ frontend/src/app
 - [ ] Surface optimistic-locking conflicts in the UI (the entity already carries `@Version`)
 - [ ] Document upload per representative (ID proof) with a virus-scan hook
 - [ ] Audit trail of every transition (who / when / note)
+
+## Check local backend readiness
+
+After starting Docker Compose, run `curl --fail http://localhost:8080/actuator/health` to check the backend endpoint used by the Compose health check. If it does not respond, inspect startup output with `docker compose logs backend` before debugging the frontend.
