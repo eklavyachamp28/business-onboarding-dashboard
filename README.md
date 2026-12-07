@@ -104,3 +104,7 @@ frontend/src/app
 ## Check local backend readiness
 
 After starting Docker Compose, run `curl --fail http://localhost:8080/actuator/health` to check the backend endpoint used by the Compose health check. If it does not respond, inspect startup output with `docker compose logs backend` before debugging the frontend.
+
+## Switching between Compose demos
+
+The Compose frontend binds to host port 8081 and the backend to 8080. Stop this stack with `docker compose down` from the repository root before starting another local demo on those ports. The Compose backend runs with the `demo` profile enabled.
