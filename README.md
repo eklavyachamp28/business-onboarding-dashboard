@@ -108,3 +108,7 @@ After starting Docker Compose, run `curl --fail http://localhost:8080/actuator/h
 ## Switching between Compose demos
 
 The Compose frontend binds to host port 8081 and the backend to 8080. Stop this stack with `docker compose down` from the repository root before starting another local demo on those ports. The Compose backend runs with the `demo` profile enabled.
+
+## NAICS lookup
+
+Try `curl "http://localhost:8080/api/naics?q=software&limit=5"` to preview industry-code matches. The API defaults to 10 results and clamps the requested limit to 1–50.
