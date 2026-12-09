@@ -112,3 +112,7 @@ The Compose frontend binds to host port 8081 and the backend to 8080. Stop this 
 ## NAICS lookup
 
 Try `curl "http://localhost:8080/api/naics?q=software&limit=5"` to preview industry-code matches. The API defaults to 10 results and clamps the requested limit to 1–50.
+
+## Demo data lifetime
+
+The default datasource is an in-memory H2 database. Applications you enter in the demo are lost when the backend process exits. Use a persistent datasource for records that need to survive a restart.
