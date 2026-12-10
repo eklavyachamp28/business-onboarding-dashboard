@@ -116,3 +116,7 @@ Try `curl "http://localhost:8080/api/naics?q=software&limit=5"` to preview indus
 ## Demo data lifetime
 
 The default datasource is an in-memory H2 database. Applications you enter in the demo are lost when the backend process exits. Use a persistent datasource for records that need to survive a restart.
+
+## List and summary filters
+
+Use `GET /api/applications?status=APPROVED` to list approved applications. Omitting `status` lists applications across all statuses. `GET /api/applications/summary` returns the overall status counts independently of the list filter.
