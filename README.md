@@ -120,3 +120,7 @@ The default datasource is an in-memory H2 database. Applications you enter in th
 ## List and summary filters
 
 Use `GET /api/applications?status=APPROVED` to list approved applications. Omitting `status` lists applications across all statuses. `GET /api/applications/summary` returns the overall status counts independently of the list filter.
+
+## Angular development API proxy
+
+The Angular development server proxies `/api` requests to the backend. Start Spring on port 8080 before using the UI. If the frontend loads but API requests fail, check the backend directly and verify the proxy target in the frontend configuration.
