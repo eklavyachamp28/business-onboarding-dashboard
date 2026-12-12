@@ -124,3 +124,7 @@ Use `GET /api/applications?status=APPROVED` to list approved applications. Omitt
 ## Angular development API proxy
 
 The Angular development server proxies `/api` requests to the backend. Start Spring on port 8080 before using the UI. If the frontend loads but API requests fail, check the backend directly and verify the proxy target in the frontend configuration.
+
+## Rejection reason
+
+To reject an application under review, send a JSON body such as `{"note":"Ownership information is incomplete"}` to `POST /api/applications/{id}/reject`. The reason must contain non-whitespace text and can be at most 500 characters.
