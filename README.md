@@ -128,3 +128,5 @@ The Angular development server proxies `/api` requests to the backend. Start Spr
 ## Rejection reason
 
 To reject an application under review, send a JSON body such as `{"note":"Ownership information is incomplete"}` to `POST /api/applications/{id}/reject`. The reason must contain non-whitespace text and can be at most 500 characters.
+
+Allowed status moves are Draft → Submitted, Submitted → Under Review or Rejected, and Under Review → Approved or Rejected. Approved and Rejected are final states. In particular, approval requires the review step.
