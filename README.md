@@ -130,3 +130,5 @@ The Angular development server proxies `/api` requests to the backend. Start Spr
 To reject an application under review, send a JSON body such as `{"note":"Ownership information is incomplete"}` to `POST /api/applications/{id}/reject`. The reason must contain non-whitespace text and can be at most 500 characters.
 
 Allowed status moves are Draft → Submitted, Submitted → Under Review or Rejected, and Under Review → Approved or Rejected. Approved and Rejected are final states. In particular, approval requires the review step.
+
+For direct browser calls to the API from a different development origin, set `APP_CORS_ALLOWED_ORIGINS` on the backend to include the browser's origin. The standard dev origins use ports 4200 and 8081. The Angular development proxy can keep UI requests on the same origin.
