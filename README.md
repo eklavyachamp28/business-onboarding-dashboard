@@ -132,3 +132,5 @@ To reject an application under review, send a JSON body such as `{"note":"Owners
 Allowed status moves are Draft → Submitted, Submitted → Under Review or Rejected, and Under Review → Approved or Rejected. Approved and Rejected are final states. In particular, approval requires the review step.
 
 For direct browser calls to the API from a different development origin, set `APP_CORS_ALLOWED_ORIGINS` on the backend to include the browser's origin. The standard dev origins use ports 4200 and 8081. The Angular development proxy can keep UI requests on the same origin.
+
+To remove a representative from a draft, send `DELETE /api/applications/{id}/representatives/{repId}`. A successful removal returns HTTP 204. The API returns HTTP 404 for an unknown representative in a draft and HTTP 409 if the application is past Draft.
