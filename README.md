@@ -134,3 +134,5 @@ Allowed status moves are Draft → Submitted, Submitted → Under Review or Reje
 For direct browser calls to the API from a different development origin, set `APP_CORS_ALLOWED_ORIGINS` on the backend to include the browser's origin. The standard dev origins use ports 4200 and 8081. The Angular development proxy can keep UI requests on the same origin.
 
 To remove a representative from a draft, send `DELETE /api/applications/{id}/representatives/{repId}`. A successful removal returns HTTP 204. The API returns HTTP 404 for an unknown representative in a draft and HTTP 409 if the application is past Draft.
+
+The list endpoint orders applications by most recently updated first, both with and without a status filter. Use that order when checking recently changed drafts or decisions.
